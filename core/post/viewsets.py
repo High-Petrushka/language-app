@@ -4,7 +4,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 
 from core.abstract.viewsets import AbstractViewSet
 from core.post.serializers import PostSerializer
-from core.user.models import Post
+from core.post.models import Post
 
 
 class PostViewSet(AbstractViewSet):

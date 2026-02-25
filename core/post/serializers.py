@@ -23,5 +23,5 @@ class PostSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Post
-        frields = ["id", "author", "body", "edited", "created", "updated"]
+        fields = ["id", "title", "author", "body", "edited", "created", "updated"]
         read_only_fields = ["edited"]
