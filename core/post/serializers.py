@@ -7,7 +7,7 @@ from core.user.models import User
 from core.post.models import Post
 
 class PostSerializer(serializers.ModelSerializer):
-    # Указываем цель для формирования отношения. 
+    # Указываем цель для формирования отношения 
     # В частности, public_id будет передан в тело запроса для идентификации пользователя
     author = serializers.SlugRelatedField(
         queryset=User.objects.all(), slug_field="public_id"
