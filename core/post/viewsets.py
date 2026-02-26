@@ -5,21 +5,23 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from core.abstract.viewsets import AbstractViewSet
 from core.post.serializers import PostSerializer
 from core.post.models import Post
+from core.auth.permissions import UserPermission
 
 
 class PostViewSet(AbstractViewSet):
     http_method_names = ("get", "post")
     serializer_class = PostSerializer
+    permission_classes = (UserPermission,)
 
     # Проверка прав доступа
     # Создание объекта класса Post доступно лишь для авторизованного пользователя
-    def get_permissions(self):
-        if self.action == "create":
-            permission_classes = (IsAuthenticated,)
-        else:
-            permission_classes = (AllowAny,)
+    #def get_permissions(self):
+    #    if self.action == "create":
+    #        permission_classes = (IsAuthenticated,)
+    #    else:
+    #        permission_classes = (AllowAny,)
 
-        return [permission() for permission in permission_classes]
+    #    return [permission() for permission in permission_classes]
 
     def get_queryset(self):
         return Post.objects.all()
