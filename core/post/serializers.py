@@ -33,6 +33,13 @@ class PostSerializer(AbstractSerializer):
 
         return rep
 
+    # Установка значения True для поля edited при отправке POST запроса для некоторого объекта класса Post
+    def update(self, instance, validated_data):
+        if not instance.edited:
+            validated_data["edited"] = True
+
+        return super().update(instance, validated_data)
+
     class Meta:
         model = Post
         fields = ["id", "title", "author", "body", "edited", "created", "updated"]

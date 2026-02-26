@@ -9,7 +9,7 @@ from core.auth.permissions import UserPermission
 
 
 class PostViewSet(AbstractViewSet):
-    http_method_names = ("get", "post")
+    http_method_names = ("get", "post", "put", "delete")
     serializer_class = PostSerializer
     permission_classes = (UserPermission,)
 
@@ -28,7 +28,7 @@ class PostViewSet(AbstractViewSet):
     
     # Извлечение конкретного объекта класса Post при помощи public_id, представленного в URL
     def get_object(self):
-        obj = Post.objects.get_object_py_public_id(self.kwargs["pk"])
+        obj = Post.objects.get_object_by_public_id(self.kwargs["pk"])
         self.check_object_permissions(self.request, obj)
         
         return obj
