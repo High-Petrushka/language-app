@@ -9,6 +9,24 @@ from core.post.models import Post
 
 class PostSerializer(AbstractSerializer):
 
+    # Поля с вычисляемыми значениями, получаемыми по средством вызова методов формата get_<field_name>
+    saved_by_user = serializers.SerializerMethodField()
+    savings_count = serializers.SerializerMethodField()
+
+    # Проверка сохранения публикации текущим пользователем
+    def get_saved_by_user(self, obj):
+        request = self.context.get("request", None)
+
+        if request is None or request.user.is_anonymous:
+            return False
+
+        return obj.user.has_saved(obj)
+
+    # Подсчёт количества пользователей, сохранивших текущую публикацию
+    def get_savings_count(self, obj):
+        # Поле saved_by указано в модели User, в качестве параметра для поля типа ManyToManyField (posts_saved)
+        return obj.saved_by.count()
+
     # Указываем цель для формирования отношения 
     # В частности, public_id будет передан в тело запроса для идентификации пользователя
     author = serializers.SlugRelatedField(
@@ -42,5 +60,7 @@ class PostSerializer(AbstractSerializer):
 
     class Meta:
         model = Post
-        fields = ["id", "title", "author", "body", "edited", "created", "updated"]
+        fields = [
+            "id", "title", "author", "body", "saved_by_user", "savings_count", "edited", "created", "updated"
+            ]
         read_only_fields = ["edited"]

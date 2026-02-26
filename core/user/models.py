@@ -2,6 +2,7 @@ from django.contrib.auth.models import AbstractUser, BaseUserManager, Permission
 from django.db import models
 
 from core.abstract.models import AbstractManager, AbstractModel
+from core.post.models import Post
 
 
 class UserManager(BaseUserManager, AbstractManager):
@@ -53,6 +54,7 @@ class User(AbstractUser, PermissionsMixin, AbstractModel):
     )
     avatar = models.ImageField(upload_to='media/', null=True, blank=True)
     bio = models.TextField(null=True, blank=True)
+    posts_saved = models.ManyToManyField(Post, related_name="saved_by")
     is_active = models.BooleanField(default=True)
     is_superuser = models.BooleanField(default=False)
 
@@ -68,4 +70,12 @@ class User(AbstractUser, PermissionsMixin, AbstractModel):
     def name(self):
         return f"{self.first_name} {self.last_name}"
 
+    def save_post(self, post):
+        return self.posts_saved.add(post)
+
+    def remove_from_saved(self, post):
+        return self.posts_saved.remove(post)
+
+    def has_saved(self, post):
+        return self.posts_saved.filter(pk=post.pk).exists()
 
