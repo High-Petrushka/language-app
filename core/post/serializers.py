@@ -2,11 +2,13 @@ from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
 
 from core.abstract.serializers import AbstractSerializer
+from core.user.serializers import UserSerializer
 
 from core.user.models import User
 from core.post.models import Post
 
-class PostSerializer(serializers.ModelSerializer):
+class PostSerializer(AbstractSerializer):
+
     # Указываем цель для формирования отношения 
     # В частности, public_id будет передан в тело запроса для идентификации пользователя
     author = serializers.SlugRelatedField(
@@ -20,6 +22,16 @@ class PostSerializer(serializers.ModelSerializer):
         if self.context["request"].user != value:
             raise ValidationError("Вы не можете создать пост для другого пользователя!")
         return value
+
+    # Извлечение объекта текущего пользователя при помощи public_id
+    def to_representation(self, instance):
+        rep = super().to_representation(instance)
+        author = User.objects.get_object_by_public_id(rep["author"])
+
+        # Замена public_id в ответе на объект пользователя
+        rep["author"] = UserSerializer(author).data
+
+        return rep
 
     class Meta:
         model = Post
