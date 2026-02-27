@@ -12,7 +12,7 @@ from core.comment.serializers import CommentSerializer
 
 class CommentViewSet(AbstractViewSet):
     http_method_names = ("get", "post", "put", "delete")
-    permission_classes = (IsAuthenticatedOrReadOnly,)
+    permission_classes = (UserPermission,)
     serializer_class = CommentSerializer
 
     def get_queryset(self):
