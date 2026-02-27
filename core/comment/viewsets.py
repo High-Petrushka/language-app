@@ -2,6 +2,7 @@ from django.http import Http404
 
 from rest_framework import status
 from rest_framework.response import Response
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
 
 from core.abstract.viewsets import AbstractViewSet
 from core.auth.permissions import UserPermission
@@ -11,7 +12,7 @@ from core.comment.serializers import CommentSerializer
 
 class CommentViewSet(AbstractViewSet):
     http_method_names = ("get", "post", "put", "delete")
-    permission_classes = UserPermission
+    permission_classes = (IsAuthenticatedOrReadOnly,)
     serializer_class = CommentSerializer
 
     def get_queryset(self):

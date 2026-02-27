@@ -24,6 +24,12 @@ class CommentSerializer(AbstractSerializer):
 
         return value
 
+    def validate_post(self, value):
+        if self.instance:
+            return self.instance.post
+
+        return value
+
     # Замена public_id автора комментария в ответе на полное представление объекта
     def to_representation(self, instance):
         rep = super().to_representation(instance)
@@ -31,6 +37,12 @@ class CommentSerializer(AbstractSerializer):
         rep["author"] = UserSerializer(author).data
 
         return rep
+
+    def update(self, instance, validated_data):
+        if not instance.edited:
+            validated_data["edited"] = True
+
+        return super().update(instance, validated_data)
 
     class Meta:
         model = Comment
