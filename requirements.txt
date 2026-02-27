@@ -4,4 +4,5 @@ djangorestframework==3.16.1
 django-filter==25.2
 pillow==12.1.0
 djangorestframework_simplejwt==5.5.1
-python-decouple==3.8
+python-decouple==3.8drf-nested-routers==0.95.0
+drf-nested-routers==0.95.0
